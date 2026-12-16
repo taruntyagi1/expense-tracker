@@ -1,5 +1,5 @@
 package com.personal.expenses.parser;
-import com.personal.expenses.model.Transaction;import org.junit.Test;import java.util.*;import static org.junit.Assert.*;
+import com.personal.expenses.importer.StatementParser;import com.personal.expenses.model.Transaction;import org.junit.Test;import java.util.*;import static org.junit.Assert.*;
 
 public class StatementParserTest {
     @Test public void csvQuotedFieldsAndDebitCredit(){String csv="Date,Amount,Type,Description,UTR\n16/12/2026,120.50,Debit,\"Cafe, Town\",ABC123456789\n17/12/2026,500,Credit,Salary,XYZ123456789\n";List<Transaction> t=StatementParser.parseCsv(csv,"Generic bank");assertEquals(2,t.size());assertEquals("DEBIT",t.get(0).type);assertEquals("Cafe, Town",t.get(0).counterparty);assertEquals(50000,t.get(1).amountPaise);}

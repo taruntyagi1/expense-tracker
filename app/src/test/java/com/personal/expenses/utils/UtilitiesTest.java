@@ -1,5 +1,5 @@
 package com.personal.expenses.utils;
-import com.personal.expenses.model.Transaction;import org.junit.Test;import static org.junit.Assert.*;
+import com.personal.expenses.model.Transaction;import java.util.Arrays;import org.junit.Test;import static org.junit.Assert.*;
 
 public class UtilitiesTest {
     @Test public void indianCurrency(){assertTrue(Money.format(123456789).contains("12,34,567.89"));}
