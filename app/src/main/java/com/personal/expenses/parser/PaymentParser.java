@@ -11,10 +11,10 @@ public final class PaymentParser {
     private static final Pattern AMOUNT=Pattern.compile("(?i)(?:₹|rs\\.?\\s*|INR\\s*)([0-9,]+(?:\\.[0-9]{1,2})?)|([0-9,]+(?:\\.[0-9]{1,2})?)\\s*(?:INR|rupees)");
     private static final Pattern REF=Pattern.compile("(?i)(?:UTR|UPI\\s*(?:ref(?:erence)?|ID)|transaction\\s*id|txn\\s*id)\\s*[:#-]?\\s*([A-Z0-9]{8,})");
     private static final Pattern PERSON=Pattern.compile("(?i)(?:to|from|paid to|received from|sent to|credited by)\\s+([\\p{L}][\\p{L} .'-]{1,50}?)(?=\\s+(?:on|at|via|using|ref|upi|₹|rs\\.?|\\d)|[.,;]|$)");
-    private static final Pattern GPAY_SUCCESS=Pattern.compile("(?i)(?:you paid|payment successful|paid successfully|received|credited|debited|refund|reversed|completed)");
-    private static final Pattern PHONEPE_SUCCESS=Pattern.compile("(?i)(?:payment successful|successfully paid|sent successfully|received|credited|debited|refund|reversed|completed)");
-    private static final Pattern PAYTM_SUCCESS=Pattern.compile("(?i)(?:payment successful|paid successfully|money received|credited|debited|refund|reversed|completed)");
-    private static final Pattern BHIM_SUCCESS=Pattern.compile("(?i)(?:transaction successful|payment successful|sent successfully|received|credited|debited|refund|reversed|completed)");
+    private static final Pattern GPAY_SUCCESS=Pattern.compile("(?i)(?:you paid|\\bpaid\\b|\\bsent\\b|payment successful|paid successfully|received|credited|debited|refund|reversed|completed)");
+    private static final Pattern PHONEPE_SUCCESS=Pattern.compile("(?i)(?:payment successful|successfully paid|\\bpaid\\b|\\bsent\\b|received|credited|debited|refund|reversed|completed)");
+    private static final Pattern PAYTM_SUCCESS=Pattern.compile("(?i)(?:payment successful|paid successfully|\\bpaid\\b|money received|credited|debited|refund|reversed|completed)");
+    private static final Pattern BHIM_SUCCESS=Pattern.compile("(?i)(?:transaction successful|payment successful|sent successfully|\\bpaid\\b|\\bsent\\b|received|credited|debited|refund|reversed|completed)");
     private static final Pattern KOTAK_SUCCESS=Pattern.compile("(?i)(?:debited|credited|upi.{0,24}successful|payment.{0,24}successful|refund|reversed|transfer.{0,24}successful|completed)");
     private static final Pattern MOBIKWIK_SUCCESS=Pattern.compile("(?i)(?:paid|payment.{0,24}successful|successfully|received|credited|debited|wallet.{0,24}(?:loaded|added|credited)|refund|reversed|completed)");
     private static final Pattern IDFC_SUCCESS=Pattern.compile("(?i)(?:debited|credited|upi.{0,24}successful|payment.{0,24}successful|refund|reversed|transfer.{0,24}successful|completed)");
@@ -31,7 +31,7 @@ public final class PaymentParser {
         boolean credit=containsAny(l,"received","credited","added to your account","money from","refund","reversed","deposit successful");
         boolean explicitDebit=EXPLICIT_DEBIT.matcher(all).find();
         boolean debit=explicitDebit||(!credit&&PAYMENT_SUCCESS.matcher(all).find());
-        if(!containsAny(l,"success","successful","received","credited","paid","debited","refund","reversed","completed","loaded","added")) return null;
+        if(!containsAny(l,"success","successful","received","credited","paid","sent","debited","refund","reversed","completed","loaded","added")) return null;
         boolean ambiguousWallet=app.equals("MobiKwik")&&containsAny(l,"wallet loaded","wallet top up","wallet top-up","added money to wallet","wallet balance added")&&!credit&&!debit;
         if(credit==debit&&!ambiguousWallet) return null;
         Matcher m=AMOUNT.matcher(all); if(!m.find())return null;
