@@ -1,0 +1,4 @@
+<resources>
+    <color name="green">#74C6A0</color><color name="green_dark">#0F4D38</color><color name="paper">#111713</color><color name="surface">#1C241F</color><color name="ink">#E7EEE9</color><color name="muted">#A5B1AA</color><color name="red">#FF8B82</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">@color/green</item><item name="android:statusBarColor">@color/paper</item><item name="android:navigationBarColor">@color/paper</item><item name="android:windowLightStatusBar">false</item><item name="android:windowLightNavigationBar">false</item><item name="android:windowBackground">@color/paper</item></style>
+</resources>
